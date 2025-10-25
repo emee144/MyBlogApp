@@ -1,0 +1,22 @@
+@page "{id:int}"
+@model MiniBlogApp.Pages.Posts.EditModel
+@{
+    ViewData["Title"] = "Edit Post";
+}
+
+<h1>Edit Post</h1>
+
+<form method="post">
+    <!-- Hidden field for Id -->
+    <input type="hidden" asp-for="BlogPost.Id" />
+
+    <label>Title:</label><br />
+    <input asp-for="BlogPost.Title" /><br /><br />
+
+    <label>Content:</label><br />
+    <textarea asp-for="BlogPost.Content"></textarea><br /><br />
+
+    <button type="submit">Update</button>
+</form>
+
+<a href="/Posts/Index">Back to Posts</a>

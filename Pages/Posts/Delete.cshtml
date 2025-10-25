@@ -1,0 +1,26 @@
+@page "{id:int}"
+@model MiniBlogApp.Pages.Posts.DeleteModel
+@{
+    ViewData["Title"] = "Delete Post";
+}
+
+<h1>Delete Post</h1>
+
+@if (Model.BlogPost != null)
+{
+    <p>Are you sure you want to delete this post?</p>
+    <p><strong>Title:</strong> @Model.BlogPost.Title</p>
+    <p><strong>Content:</strong></p>
+    <p>@Model.BlogPost.Content</p>
+
+    <form method="post">
+        <input type="hidden" asp-for="BlogPost.Id" />
+        <button type="submit">Yes, Delete</button>
+    </form>
+}
+else
+{
+    <p>Post not found.</p>
+}
+
+<a href="/Posts/Index">Cancel</a>

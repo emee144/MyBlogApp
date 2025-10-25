@@ -1,0 +1,19 @@
+@page
+@model MiniBlogApp.Pages.Posts.CreateModel
+@{
+    ViewData["Title"] = "Create Post";
+}
+
+<h1>Create a New Post</h1>
+
+<form method="post">
+    <label>Title:</label><br />
+    <input type="text" asp-for="BlogPost.Title" /><br /><br />
+
+    <label>Content:</label><br />
+    <textarea asp-for="BlogPost.Content"></textarea><br /><br />
+
+    <button type="submit">Save</button>
+</form>
+
+<a href="/Posts/Index">Back to Posts</a>

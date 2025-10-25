@@ -1,0 +1,11 @@
+[HttpPost]
+public IActionResult Create(BlogPost post)
+{
+    if (ModelState.IsValid)
+    {
+        _context.Add(post);
+        _context.SaveChanges();
+        return RedirectToAction(nameof(Index));
+    }
+    return View(post);
+}

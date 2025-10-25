@@ -1,0 +1,21 @@
+@page "{id:int}"
+@model MiniBlogApp.Pages.Posts.DetailsModel
+@{
+    ViewData["Title"] = "Post Details";
+}
+
+<h1>Post Details</h1>
+
+@if (Model.BlogPost != null)
+{
+    <p><strong>Title:</strong> @Model.BlogPost.Title</p>
+    <p><strong>Content:</strong></p>
+    <p>@Model.BlogPost.Content</p>
+    <p><strong>Created At:</strong> @Model.BlogPost.CreatedAt.ToString("g")</p>
+}
+else
+{
+    <p>Post not found.</p>
+}
+
+<a href="/Posts/Index">Back to Posts</a>

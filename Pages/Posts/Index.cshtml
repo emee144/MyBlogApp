@@ -1,0 +1,33 @@
+@page
+@model MiniBlogApp.Pages.Posts.IndexModel
+@{
+    ViewData["Title"] = "All Blog Posts";
+}
+
+<h1>All Blog Posts</h1>
+
+<a href="/Posts/Create">Create New Post</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Created At</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var post in Model.BlogPosts)
+        {
+            <tr>
+                <td>@post.Title</td>
+                <td>@post.CreatedAt.ToString("g")</td>
+                <td>
+                    <a href="/Posts/Details/@post.Id">View</a> |
+                    <a href="/Posts/Edit/@post.Id">Edit</a> |
+                    <a href="/Posts/Delete/@post.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
